@@ -108,8 +108,13 @@ Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurus
 Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
 
 // Route untuk menampilkan detail jurusan berdasarkan ID
+Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
+Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
 
-Route::get('/jurusan/{jurusan}', [JurusanController::class, 'show'])->name('jurusan.show');
+Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
+Route::put('/jurusan/{id}', [JurusanController::class, 'update'])->name('jurusan.update');
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])->name('jurusan.show');
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
 Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');

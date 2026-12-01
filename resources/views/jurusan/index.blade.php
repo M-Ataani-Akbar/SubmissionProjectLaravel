@@ -1,45 +1,45 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Daftar Jurusan</title>
-</head>
-<body>
-    <h1>Daftar Jurusan</h1>
+<h1>Daftar Jurusan</h1>
 
-    <!-- Pesan Sukses jika data berhasil disimpan -->
-    @if (session('success'))
-        <p style="color:green">{{ session('success') }}</p>
-    @endif
+@if (session('success'))
+    <p style="color:green">{{ session('success') }}</p>
+@endif
 
-    <!-- Tombol menuju halaman form tambah -->
-    <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
-    <br><br>
+<a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
+<br><br>
 
-    <table border="1" cellpadding="6">
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
         <tr>
             <th>No</th>
             <th>Kode</th>
             <th>Nama Jurusan</th>
             <th>Dibuat</th>
             <th>Aksi</th>
+            <th>Jenjang</th>
+            <th>Akreditasi</th>
+            <th>Keterangan</th>
         </tr>
+    </thead>
+    <tbody>
         @forelse ($jurusans as $j)
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>{{ $j->kode }}</td>
             <td>{{ $j->nama }}</td>
             <td>{{ $j->created_at->format('d-m-Y H:i') }}</td>
+            <td>{{ $j->jenjang ?? '-' }}</td>
+            <td>{{ $j->akreditasi ?? '-' }}</td>
+            <td>{{ Str::limit($j->keterangan, 50) ?: '-' }}</td>
             <td>
-                <!-- Tombol Detail yang benar menggunakan variabel $j dari perulangan -->
-                <a href="{{ route('jurusan.show', $j->id) }}">Detail</a>
+                <a href="{{ url('/jurusan/' . $j->id) }}">Detail</a>
+                |
+                <a href="{{ route('jurusan.edit', $j->id) }}">Ubah</a>
             </td>
         </tr>
         @empty
         <tr>
-            <td colspan="5" align="center">Belum ada data.</td>
+            <td colspan="5">Belum ada data.</td>
         </tr>
         @endforelse
-    </table>
-</body>
-</html>
+    </tbody>
+</table>
